@@ -239,6 +239,15 @@ See `keyboards/crkbd/keymaps/manna-harbour_miryoku/keymap.c` for a complete impl
 - Right encoder button tap: Space
 - RGB matrix with 46 LEDs
 - Uses RP2040 microcontroller (ARM)
+- Handedness comes from a hardware pin (`GP21`), so both halves take the same firmware with a plain `qmk flash`
+
+### Cantor
+- Blackpill STM32F401 per half, flashed over DFU (`dfu-util`): hold the top-left key (right half: top-right) while plugging in, or hold BOOT0 and tap NRST
+- **Always flash each half with its side.** The shared Miryoku `custom_config.h` sets `EE_HANDS`, so each half reads its side from emulated EEPROM, and a plain `qmk flash` wipes it. A half with no stored side defaults to right, so a plainly flashed left half types the right hand's keys mirrored (top row reads `poiuy`):
+  ```bash
+  qmk flash -kb cantor -km manna-harbour_miryoku -bl dfu-util-split-left   # left half
+  qmk flash -kb cantor -km manna-harbour_miryoku -bl dfu-util-split-right  # right half
+  ```
 
 ### Kinesis thirteen37
 - Custom keyboard variant with audio and LED support
