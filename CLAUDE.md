@@ -136,6 +136,8 @@ Then in C code:
 #endif
 ```
 
+With `OS_DETECTION_ENABLE = yes` (set for all Miryoku keyboards in `users/manna-harbour_miryoku/rules.mk`), the clipboard keys (`U_RDO`, `U_PST`, `U_CPY`, `U_CUT`, `U_UND`) instead become custom keycodes resolved at runtime from the detected host OS (`users/manna-harbour_miryoku/custom_keys.c`). `MIRYOKU_CLIPBOARD` is then only the fallback while the OS is undetected. To send one from C code, use `tap_code16(u_clipboard_keycode(U_UND))`.
+
 ### Multi-Revision Hardware Support
 
 Handle different hardware revisions conditionally:
@@ -161,7 +163,8 @@ void matrix_init_user(void) { }
 // Layer changes
 layer_state_t layer_state_set_user(layer_state_t state) { }
 
-// Key processing
+// Key processing (Miryoku keymaps: define process_record_keymap() instead;
+// process_record_user() lives in users/manna-harbour_miryoku/custom_keys.c)
 bool process_record_user(uint16_t keycode, keyrecord_t *record) { }
 
 // Encoder rotation (for boards with encoders)

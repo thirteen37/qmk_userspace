@@ -16,16 +16,18 @@ The second inner-column key on each half — matrix `[1,6]`, previously `KC_CAPS
 on both halves — is mapped to `AP_GLOB`, an Apple Globe key. It sends
 Consumer Usage `0x029D` (`AC_NEXT_KEYBOARD_LAYOUT_SELECT`) via `host_consumer_send()`,
 which macOS treats as a real fn modifier — including remapping in
-System Settings → Keyboard → Modifier Keys. `KEYBOARD_SHARED_EP = yes` in `rules.mk`
-puts the consumer report on the keyboard endpoint, which macOS requires for this.
+System Settings → Keyboard → Modifier Keys. `KEYBOARD_SHARED_EP = yes` in the
+shared `users/manna-harbour_miryoku/rules.mk` puts the consumer report on the
+keyboard endpoint, which macOS requires for this.
 
-`AP_GLOB` is `#define`d in `config.h` rather than as an enum in `keymap.c`, because
-the `LAYOUT_miryoku` macro is expanded in `users/manna-harbour_miryoku.c`, which
-cannot see `keymap.c`'s enums.
+`AP_GLOB` and `AP_GLCW` are shared Miryoku keycodes, defined in
+`users/manna-harbour_miryoku/manna-harbour_miryoku.h` and handled in
+`users/manna-harbour_miryoku/custom_keys.c`, so any Miryoku keyboard can map
+them. The Keyboardio Atreus uses them for its two middle keys.
 
 The right-hand key is `AP_GLCW` instead: **tap for Caps Word, hold for Globe**.
 `MT()`/`LT()` cannot put a custom keycode in the hold position, so the tap-hold
-is resolved manually in `process_record_user()` — Globe is sent only once the
+is resolved manually in `custom_keys.c` — Globe is sent only once the
 hold is confirmed, either by outlasting `TAPPING_TERM` or by any other key being
 pressed first. Sending it eagerly on press would fire macOS's Globe action on
 every tap.
@@ -95,7 +97,7 @@ All encoder behavior is handled through a single `encoder_update_user()` callbac
 |-------|---------------------|---------------------------|----------------------|----------------------------|
 | **Base/Extra/Tap** | App Switching (Platform Modifier) | Volume Control | Vertical Scroll | Page Navigation (PgUp/PgDn) |
 | **Button** | Browser Forward/Back | App Switching | Undo/Redo | Page Navigation |
-| **Nav** | Left/Right Cursor | Word Navigation (Ctrl+Arrow) | Undo/Redo | Page Navigation |
+| **Nav** | Left/Right Cursor | Word Navigation (Option+Arrow on Mac, Ctrl+Arrow elsewhere) | Undo/Redo | Page Navigation |
 | **Mouse** | Horizontal Scroll | Volume Control | Vertical Scroll | Horizontal Scroll |
 | **Media** | Volume Control | Volume Control | Volume Control | Track Prev/Next |
 | **Num** | Window Switching (Alt+Tab / Option+Tab) | Window Management (CMD+` / ALT+Tab) | Vertical Scroll | Vertical Scroll |
@@ -128,7 +130,7 @@ For NUM and SYM layers with enhanced app/tab switching:
 
 ## Undo/Redo Functionality
 
-The navigation and button layers feature undo/redo using Miryoku's clipboard system (`U_UND`/`U_RDO`):
+The navigation and button layers feature undo/redo using Miryoku's clipboard system (`U_UND`/`U_RDO`). The shortcut follows the host OS detected over USB (falling back to `MIRYOKU_CLIPBOARD` until detected), as do all of Miryoku's cut/copy/paste keys:
 
 - **Linux/Default**: `Ctrl+Z` (undo) and `Ctrl+Shift+Z` (redo)
 - **macOS**: `Cmd+Z` (undo) and `Cmd+Shift+Z` (redo) 
@@ -230,7 +232,7 @@ Each rotation resets the timeout timer, allowing smooth continuous app cycling.
 
 #### Word Navigation (NAV Layer + Left Encoder Button)
 1. Hold NAV layer key + left encoder button
-2. Rotate left encoder: Jump by words (CTRL+Left/Right Arrow)
+2. Rotate left encoder: Jump by words (Option+Left/Right on Mac, Ctrl+Left/Right on Windows/Linux; host OS auto-detected)
 3. Normal NAV + left encoder: Character-by-character movement
 4. Release encoder button: Return to character navigation
 

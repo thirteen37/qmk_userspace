@@ -1,3 +1,2 @@
 ENCODER_MAP_ENABLE = no
-DEFERRED_EXEC_ENABLE = yes
-KEYBOARD_SHARED_EP = yes
+OLED_ENABLE = no  # no OLED fitted; rev1 firmware does not fit with it

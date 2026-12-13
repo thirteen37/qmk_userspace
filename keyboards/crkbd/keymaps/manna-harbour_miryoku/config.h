@@ -1,11 +1,5 @@
 #pragma once
 
-// Apple Globe (fn) keys. Defined here rather than as an enum in keymap.c
-// because the layout macro below is expanded in users/manna-harbour_miryoku.c,
-// which cannot see keymap.c's enums. Both are handled in process_record_user().
-#define AP_GLOB SAFE_RANGE          // plain Globe
-#define AP_GLCW (SAFE_RANGE + 1)    // tap: Caps Word, hold: Globe
-
 // Define LAYOUT_miryoku mapping for CRKBD v4.1 using extra keys
 // Uses LAYOUT_split_3x6_3_ex2 to utilize the additional keys in v4.1
 //

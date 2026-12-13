@@ -24,7 +24,24 @@ MIRYOKU_LAYER_LIST
 #define U_NA KC_NO // present but not available for use
 #define U_NU KC_NO // available but not used
 
-#if defined (MIRYOKU_CLIPBOARD_FUN)
+// Custom keycodes, handled in custom_keys.c. Kept at the top of the user range
+// so keymaps can still allocate their own from SAFE_RANGE.
+enum miryoku_globe_keycodes {
+  AP_GLOB = QK_USER_MAX - 6, // Apple Globe (fn)
+  AP_GLCW,                   // tap: Caps Word, hold: Globe
+};
+
+#if defined (OS_DETECTION_ENABLE) && !defined (MIRYOKU_CLIPBOARD_FUN)
+  // Resolved per detected host OS by u_clipboard_keycode().
+  enum miryoku_clipboard_keycodes {
+    U_RDO = QK_USER_MAX - 4,
+    U_PST,
+    U_CPY,
+    U_CUT,
+    U_UND,
+  };
+  uint16_t u_clipboard_keycode(uint16_t keycode);
+#elif defined (MIRYOKU_CLIPBOARD_FUN)
   #define U_RDO KC_AGIN
   #define U_PST KC_PSTE
   #define U_CPY KC_COPY
@@ -49,5 +66,22 @@ MIRYOKU_LAYER_LIST
   #define U_CUT S(KC_DEL)
   #define U_UND KC_UNDO
 #endif
+
+#if !defined (OS_DETECTION_ENABLE) || defined (MIRYOKU_CLIPBOARD_FUN)
+  #define u_clipboard_keycode(keycode) (keycode)
+#endif
+
+// Whether the host is a Mac/iPhone/iPad: detected when OS_DETECTION_ENABLE is
+// on (falling back to MIRYOKU_CLIPBOARD until detected), otherwise from the build.
+#if defined (OS_DETECTION_ENABLE)
+  bool u_host_is_apple(void);
+#elif defined (MIRYOKU_CLIPBOARD_MAC)
+  #define u_host_is_apple() true
+#else
+  #define u_host_is_apple() false
+#endif
+
+// Keymaps put their own key handling here instead of in process_record_user().
+bool process_record_keymap(uint16_t keycode, keyrecord_t *record);
 
 
