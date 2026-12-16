@@ -252,6 +252,11 @@ See `keyboards/crkbd/keymaps/manna-harbour_miryoku/keymap.c` for a complete impl
   qmk flash -kb cantor -km manna-harbour_miryoku -bl dfu-util-split-right  # right half
   ```
 
+### Keyboardio Atreus
+- ATmega32U4 with the Caterina bootloader, flashed with `avrdude`. The bootloader only stays open for about 8 seconds, so start `qmk flash -kb keyboardio/atreus -km manna-harbour_miryoku` first and let it wait for the serial port
+- To enter the bootloader: hold the **lower-left key** while plugging it in, or press the reset button on the underside
+- Firmware is close to full (about 1 KB free), so watch the size when adding features
+
 ### Kinesis thirteen37
 - Custom keyboard variant with audio and LED support
 - Board (Proton C, STM32F303) lives in `qmk_firmware` on the `lysp` branch at `keyboards/kinesis/thirteen37/`, with `sounds.h`, `leds.c/h`, and `thirteen37.c/h`
