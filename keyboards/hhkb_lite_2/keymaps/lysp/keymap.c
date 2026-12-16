@@ -56,7 +56,7 @@ LAYOUT(
 LAYOUT(
     _______, _______, _______, _______, _______, _______, _______, XXXXXXX, KC_TAB,  KC_NUM,  KC_PSLS, KC_PAST, XXXXXXX, XXXXXXX, _______,
     _______,     _______, _______, _______, _______, _______, _______, XXXXXXX, KC_P7,   KC_P8,   KC_P9,   KC_PMNS, XXXXXXX,      _______,
-    _______,         KC_MS_L, KC_MS_U, KC_MS_D, KC_MS_R, KC_BTN1, KC_BTN2, XXXXXXX, KC_P4,   KC_P5,   KC_P6,   KC_PPLS,           _______,
+    _______,         MS_LEFT, MS_UP,   MS_DOWN, MS_RGHT, MS_BTN1, MS_BTN2, XXXXXXX, KC_P4,   KC_P5,   KC_P6,   KC_PPLS,           _______,
     _______,              _______, _______, _______, _______, _______, _______, XXXXXXX, KC_P1,  KC_P2,   KC_P3,                  _______,
                  TO(0),   _______, _______,                        _______,                  KC_P0,   KC_PDOT,
                                                                                                                          _______,
