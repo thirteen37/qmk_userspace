@@ -245,6 +245,7 @@ See `keyboards/crkbd/keymaps/manna-harbour_miryoku/keymap.c` for a complete impl
 
 ### Cantor
 - Blackpill STM32F401 per half, flashed over DFU (`dfu-util`): hold the top-left key (right half: top-right) while plugging in, or hold BOOT0 and tap NRST
+- macOS suspend/resume fixes (`USB_SUSPEND_WAKEUP_DELAY`, `NO_SUSPEND_POWER_DOWN`) are in the keymap's `config.h`/`rules.mk`, not at board level, which userspace ignores
 - **Always flash each half with its side.** The shared Miryoku `custom_config.h` sets `EE_HANDS`, so each half reads its side from emulated EEPROM, and a plain `qmk flash` wipes it. A half with no stored side defaults to right, so a plainly flashed left half types the right hand's keys mirrored (top row reads `poiuy`):
   ```bash
   qmk flash -kb cantor -km manna-harbour_miryoku -bl dfu-util-split-left   # left half

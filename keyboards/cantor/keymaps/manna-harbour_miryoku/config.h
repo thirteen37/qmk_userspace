@@ -12,3 +12,6 @@ U_NU,  K10,  K11,  K12,  K13,  K14,         K15,  K16,  K17,  K18,  K19,  U_NU, 
 U_NU,  K20,  K21,  K22,  K23,  K24,         K25,  K26,  K27,  K28,  K29,  U_NU , \
                   K32,  K33,  K34,         K35,  K36,  K37 \
 )
+
+// macOS suspend fixes (Blackpill USB resume)
+#define USB_SUSPEND_WAKEUP_DELAY 200
