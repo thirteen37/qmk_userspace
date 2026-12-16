@@ -234,6 +234,7 @@ See `keyboards/crkbd/keymaps/manna-harbour_miryoku/keymap.c` for a complete impl
 ## Important Keyboard-Specific Notes
 
 ### CRKBD (Corne) rev4.1
+- **Two boards, both rev4.1 mini**: one with encoders, one without (encoders are optional parts). Both use the same firmware: `qmk flash -kb crkbd/rev4_1/mini -km manna-harbour_miryoku`. The `rev4_1/standard` and `rev1` builds are not for any board in use
 - Has 2 extra keys per half (uses `LAYOUT_split_3x6_3_ex2`)
 - Supports encoders with clickable buttons
 - Encoder buttons mapped as `LT(U_ENC_LEFT, KC_MUTE)` and `LT(U_ENC_RIGHT, KC_SPC)`
