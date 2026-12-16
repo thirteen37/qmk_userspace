@@ -6,20 +6,22 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 This is a QMK userspace repository containing custom keyboard configurations and keymaps. The userspace pattern allows maintaining personal keyboard customizations separately from the main QMK firmware repository while enabling code reuse across multiple keyboards.
 
-**Critical Architecture Principle**: This repository is an *overlay system*. Files here override/extend the main QMK firmware without modifying it. The build system searches userspace first, then falls back to firmware files.
+**Critical Architecture Principle**: This repository is an *overlay system*. Keymaps and user code here extend the main QMK firmware without modifying it. Only keymaps, layouts and `users/` are picked up (see "What userspace can and cannot override" below).
 
 ## Working with Two Directories
 
 **qmk_userspace** (this repository):
-- Location: `/Users/yuxi/Documents/keyboard/qmk_userspace`
+- Location: `~/qmk_userspace`
 - Contains: Custom keymaps, configurations, user-specific code
-- All changes are made here
+- All changes are made here, except new boards (below)
 
 **qmk_firmware** (QMK core):
-- Location: `/Users/yuxi/Documents/keyboard/qmk_firmware`
+- Location: `~/qmk_firmware` (set as `qmk config user.qmk_home`)
 - Contains: Main QMK codebase
-- **Do NOT modify files here**
-- Used for building/compiling only
+- Checked out on the `lysp` branch: upstream `master` plus the custom boards (`kinesis/thirteen37`, `ergodox_ez/thirteen37`). To update, pull `master` and rebase `lysp` onto it.
+- **Only change files here to add or fix a custom board**; everything else stays upstream
+
+**What userspace can and cannot override:** the build only reads keymaps (`keyboards/*/keymaps/*`), `layouts/<layout>/<keymap>` and `users/*` from here. Board-level files such as `keyboards/<kb>/config.h`, `rules.mk` or `info.json` are silently ignored, and new boards cannot be defined. Put board tweaks in the keymap's `config.h`/`rules.mk`, and new boards on the `lysp` branch of `qmk_firmware`.
 
 ## Essential Build Commands
 
@@ -251,8 +253,8 @@ See `keyboards/crkbd/keymaps/manna-harbour_miryoku/keymap.c` for a complete impl
 
 ### Kinesis thirteen37
 - Custom keyboard variant with audio and LED support
-- Has dedicated hardware control code in `keyboards/kinesis/thirteen37/`
-- Includes `sounds.h`, `leds.c/h`, and `thirteen37.c/h`
+- Board (Proton C, STM32F303) lives in `qmk_firmware` on the `lysp` branch at `keyboards/kinesis/thirteen37/`, with `sounds.h`, `leds.c/h`, and `thirteen37.c/h`
+- Keymap is here at `keyboards/kinesis/keymaps/lysp/` (sounds in `users/lysp/lysp_audio.h`); build with `qmk compile -kb kinesis/thirteen37 -km lysp`
 
 ### Miryoku Layout
 - The primary layout used across multiple keyboards
@@ -366,7 +368,7 @@ qmk_userspace/
 ├── keyboards/
 │   ├── crkbd/keymaps/manna-harbour_miryoku/    # Corne Miryoku layout
 │   ├── atreus/keymaps/lysp/                    # Atreus custom layout
-│   └── kinesis/thirteen37/                     # Custom Kinesis variant
+│   └── kinesis/keymaps/lysp/                   # Kinesis lysp layout (board is in qmk_firmware)
 ├── users/manna-harbour_miryoku/                # Shared Miryoku code
 ├── qmk.json                                    # Build target configuration
 ├── .rules                                      # AI agent guidelines
