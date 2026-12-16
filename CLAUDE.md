@@ -256,6 +256,11 @@ See `keyboards/crkbd/keymaps/manna-harbour_miryoku/keymap.c` for a complete impl
 - Custom keyboard variant with audio and LED support
 - Board (Proton C, STM32F303) lives in `qmk_firmware` on the `lysp` branch at `keyboards/kinesis/thirteen37/`, with `sounds.h`, `leds.c/h`, and `thirteen37.c/h`
 - Keymap is here at `keyboards/kinesis/keymaps/lysp/` (sounds in `users/lysp/lysp_audio.h`); build with `qmk compile -kb kinesis/thirteen37 -km lysp`
+- Usually runs VIA: `keyboards/kinesis/keymaps/via/` (`-km via`). Its VIA definition, `kinesis_thirteen37.via.json`, must be loaded in VIA's Design tab because the board uses placeholder USB IDs
+
+### VIA keymaps
+- QMK no longer accepts `via` keymaps upstream; they live in the VIA team's `the-via/qmk_userspace_via`. Ours are kept here
+- `keyboards/ergodox_ez/keymaps/via/` is a copy of VIA's ErgoDox EZ keymap. It builds for `ergodox_ez/base` and `ergodox_ez/thirteen37`, which share USB IDs with the stock board, so VIA recognises them without a custom definition
 
 ### Miryoku Layout
 - The primary layout used across multiple keyboards
@@ -369,7 +374,9 @@ qmk_userspace/
 ├── keyboards/
 │   ├── crkbd/keymaps/manna-harbour_miryoku/    # Corne Miryoku layout
 │   ├── atreus/keymaps/lysp/                    # Atreus custom layout
-│   └── kinesis/keymaps/lysp/                   # Kinesis lysp layout (board is in qmk_firmware)
+│   ├── ergodox_ez/keymaps/via/                 # ErgoDox VIA keymap (copied from the-via)
+│   ├── kinesis/keymaps/lysp/                   # Kinesis lysp layout (board is in qmk_firmware)
+│   └── kinesis/keymaps/via/                    # Kinesis VIA keymap + VIA definition JSON
 ├── users/manna-harbour_miryoku/                # Shared Miryoku code
 ├── qmk.json                                    # Build target configuration
 ├── .rules                                      # AI agent guidelines
